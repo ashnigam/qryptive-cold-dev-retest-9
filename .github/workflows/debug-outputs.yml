@@ -1,0 +1,28 @@
+name: Debug scanner outputs
+on:
+  workflow_dispatch:
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: PQC Vulnerability Scanner
+        id: pqc
+        uses: qryptive/pqc-scanner-action@v1
+        with:
+          fail_on_vulnerable: "false"
+          scan_scope: auto
+          report_format: sarif
+      - name: Show outputs
+        if: always()
+        env:
+          SHA: ${{ steps.pqc.outputs.analysed_sha }}
+          REF: ${{ steps.pqc.outputs.analysed_ref }}
+        run: |
+          echo "analysed_sha=[$SHA] analysed_ref=[$REF]"
+          ls -la pqc-results.sarif || true
+          stat -c '%u %U' . .git
