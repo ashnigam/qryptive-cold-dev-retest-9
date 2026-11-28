@@ -1,0 +1,2 @@
+jdk.tls.disabledAlgorithms=SSLv3, TLSv1, RC4, DES
+security.provider.1=SUN

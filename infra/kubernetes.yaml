@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cargo
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-ciphers: "DES-CBC3-SHA:AES256-GCM-SHA384"
+spec:
+  tls:
+    - secretName: cargo-tls

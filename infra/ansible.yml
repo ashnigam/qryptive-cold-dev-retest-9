@@ -1,0 +1,7 @@
+- hosts: relay
+  tasks:
+    - name: Create cargo key
+      community.crypto.openssl_privatekey:
+        path: /tmp/cargo.key
+        type: RSA
+        size: 2048

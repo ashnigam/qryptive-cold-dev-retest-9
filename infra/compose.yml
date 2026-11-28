@@ -1,0 +1,5 @@
+services:
+  relay:
+    image: nginx:alpine
+    environment:
+      TLS_VERSION: TLSv1.0

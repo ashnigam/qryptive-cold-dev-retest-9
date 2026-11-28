@@ -1,0 +1,5 @@
+<EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata">
+ <IDPSSODescriptor>
+  <KeyDescriptor use="signing"><EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p"/></KeyDescriptor>
+ </IDPSSODescriptor>
+</EntityDescriptor>

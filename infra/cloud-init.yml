@@ -1,0 +1,3 @@
+#cloud-config
+runcmd:
+  - openssl genrsa -out /tmp/cargo.key 2048

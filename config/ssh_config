@@ -1,0 +1,4 @@
+Host cargo
+  HostName cargo.invalid
+  HostKeyAlgorithms ssh-rsa,ssh-ed25519
+  KexAlgorithms curve25519-sha256

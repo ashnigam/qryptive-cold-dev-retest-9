@@ -1,0 +1,4 @@
+tls:
+  defaults:
+    verify_incoming: true
+    tls_min_version: TLSv1_0

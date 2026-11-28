@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "cargo-disposable",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "jm1G8OazZ75aAGWTDFUbq1eYMDp7MNcjrN-nYnjqtFetCKEJiaEBRfC4dOK8vly1vfcGLP8yQQzxXNll082lG-fFkTQkoXNLyFq6ENJFD16R8ClMId6XmDonYXTbUI5ccBtND5ZekBciipyMiB0fMCymgHj-XzyCJ9yo3oEUB6U3uWkHFDnM0TLFlB6jdMcyf4_njPi-kD2AEwU4TRiJt-V15uo9fRqnMDCrd05jWvn737DP1JSAyTHOqmuptEfk0GhaKjyK5Nin01oTspgHR_bC2beU1a4Rmhpq1ggO_Jxg7rMaiN_NRK-iiOsEXDGbBeaoRfnrYqe1sqhsy_j84Q",
+      "e": "AQAB"
+    }
+  ]
+}
