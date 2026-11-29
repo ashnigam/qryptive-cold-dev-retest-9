@@ -1,0 +1,31 @@
+apiVersion: policy.linkerd.io/v1beta3
+kind: Server
+metadata:
+  name: ledger-http
+  namespace: ledger
+spec:
+  podSelector:
+    matchLabels:
+      app: ledger
+  port: 8080
+  proxyProtocol: HTTP/2
+---
+apiVersion: policy.linkerd.io/v1alpha1
+kind: MeshTLSAuthentication
+metadata:
+  name: ledger-clients
+  namespace: ledger
+spec:
+  identities:
+    - "*.ledger.serviceaccount.identity.linkerd.cluster.local"
+---
+apiVersion: policy.linkerd.io/v1beta1
+kind: ServerAuthorization
+metadata:
+  name: ledger-open
+  namespace: ledger
+spec:
+  server:
+    name: ledger-http
+  client:
+    unauthenticated: true

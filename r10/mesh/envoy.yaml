@@ -1,0 +1,31 @@
+static_resources:
+  listeners:
+    - name: ledger_old
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 8443 }
+      filter_chains:
+        - transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+              common_tls_context:
+                tls_params:
+                  tls_minimum_protocol_version: TLSv1_0
+                  tls_maximum_protocol_version: TLSv1_2
+                  cipher_suites: [ECDHE-RSA-AES128-SHA, AES128-SHA]
+                  ecdh_curves: [P-256]
+                tls_certificates:
+                  - certificate_chain: { filename: /etc/envoy/tls.crt }
+                    private_key: { filename: /etc/envoy/tls.key }
+    - name: ledger_modern
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 9443 }
+      filter_chains:
+        - transport_socket:
+            name: envoy.transport_sockets.tls
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+              common_tls_context:
+                tls_params:
+                  tls_minimum_protocol_version: TLSv1_3
+                  ecdh_curves: [X25519MLKEM768, X25519]

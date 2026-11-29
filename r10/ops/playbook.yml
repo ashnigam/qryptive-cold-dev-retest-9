@@ -1,0 +1,58 @@
+- name: Retest 10 fixture playbook
+  hosts: ledger
+  become: true
+  tasks:
+    - name: Generate the service private key
+      community.crypto.openssl_privatekey:
+        path: /etc/ledger/server.key
+        type: RSA
+        size: 2048
+
+    - name: Generate a modern private key
+      community.crypto.openssl_privatekey:
+        path: /etc/ledger/modern.key
+        type: Ed25519
+
+    - name: Generate a curve private key
+      community.crypto.openssl_privatekey:
+        path: /etc/ledger/curve.key
+        type: ECC
+        curve: secp256r1
+
+    - name: Create the deploy user with an SSH key
+      ansible.builtin.user:
+        name: deploy
+        generate_ssh_key: true
+        ssh_key_type: rsa
+        ssh_key_bits: 2048
+
+    - name: Generate a host key by hand
+      ansible.builtin.command: ssh-keygen -t dsa -N "" -f /etc/ssh/ssh_host_dsa_key
+      args:
+        creates: /etc/ssh/ssh_host_dsa_key
+
+    - name: Generate an OpenSSH keypair
+      community.crypto.openssh_keypair:
+        path: /home/deploy/.ssh/id_ed25519
+        type: ed25519
+
+    - name: Install the authorized key
+      ansible.posix.authorized_key:
+        user: deploy
+        key: "{{ lookup('file', 'files/deploy_key.pub') }}"
+
+    - name: Copy the TLS key into place
+      ansible.builtin.copy:
+        src: files/server.key
+        dest: /etc/ledger/server.key
+        mode: "0600"
+
+    - name: Set the nginx TLS floor
+      ansible.builtin.lineinfile:
+        path: /etc/nginx/nginx.conf
+        regexp: "^ssl_protocols"
+        line: "ssl_protocols TLSv1 TLSv1.1;"
+
+    - name: Print the cache key prefix
+      ansible.builtin.debug:
+        msg: "cache key prefix is {{ cache_key_prefix }} and token ttl is {{ token_ttl }}"

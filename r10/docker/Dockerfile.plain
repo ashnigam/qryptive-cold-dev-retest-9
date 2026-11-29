@@ -1,0 +1,10 @@
+FROM node:22-slim
+# Ordinary image. Nothing here creates or configures cryptography.
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY . .
+# Developers: add your key with `ssh-add ~/.ssh/id_ed25519` before `docker build --ssh default`.
+ENV CACHE_KEY_PREFIX=ledger SESSION_TOKEN_TTL=900
+RUN echo "public key hash table token secret cert" > /app/words.txt
+CMD ["node", "server.js"]

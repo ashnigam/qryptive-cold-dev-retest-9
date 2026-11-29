@@ -1,0 +1,57 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: ledger-permissive
+  namespace: ledger
+spec:
+  mtls:
+    mode: PERMISSIVE
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: billing-strict
+  namespace: billing
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: legacy-off
+  namespace: legacy
+spec:
+  mtls:
+    mode: DISABLE
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: ledger-gateway
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port: { number: 443, name: https, protocol: HTTPS }
+      hosts: [ledger.r10.example]
+      tls:
+        mode: SIMPLE
+        credentialName: ledger-tls
+        minProtocolVersion: TLSV1_0
+        cipherSuites: [ECDHE-RSA-AES128-SHA, DES-CBC3-SHA]
+---
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata:
+  name: billing-gateway
+spec:
+  selector:
+    istio: ingressgateway
+  servers:
+    - port: { number: 443, name: https, protocol: HTTPS }
+      hosts: [billing.r10.example]
+      tls:
+        mode: SIMPLE
+        credentialName: billing-tls
+        minProtocolVersion: TLSV1_3

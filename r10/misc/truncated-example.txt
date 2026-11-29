@@ -1,0 +1,7 @@
+An example of what a key file starts with (deliberately cut short, there is no end line):
+
+-----BEGIN RSA PRIVATE KEY-----
+MIIEowIBAAKCAQEAr10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r1
+0r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r10r1
+
+(rest omitted)

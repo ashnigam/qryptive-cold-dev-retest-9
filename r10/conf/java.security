@@ -1,0 +1,11 @@
+security.provider.1=SUN
+security.provider.2=SunRsaSign
+security.provider.3=SunEC
+jdk.tls.disabledAlgorithms=SSLv3, RC4, anon, NULL
+jdk.certpath.disabledAlgorithms=MD2
+jdk.jar.disabledAlgorithms=MD2
+jdk.tls.legacyAlgorithms=K_NULL, C_NULL, M_NULL, DH_anon, RC4_128, 3DES_EDE_CBC
+jdk.tls.client.protocols=TLSv1,TLSv1.1,TLSv1.2
+keystore.type=jks
+securerandom.source=file:/dev/random
+jdk.tls.namedGroups=x25519, secp256r1, ffdhe2048

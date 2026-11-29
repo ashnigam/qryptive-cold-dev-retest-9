@@ -1,0 +1,14 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask = "*"
+rsa = "==4.9"
+ecdsa = "==0.19.0"
+pyopenssl = "*"
+liboqs-python = "*"
+
+[requires]
+python_version = "3.12"

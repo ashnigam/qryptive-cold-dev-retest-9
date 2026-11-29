@@ -1,0 +1,17 @@
+Host bastion
+  HostName bastion.r10.example
+  User deploy
+  IdentityFile ~/.ssh/id_rsa
+  KexAlgorithms diffie-hellman-group14-sha1
+  HostKeyAlgorithms ssh-rsa
+
+Host modern
+  HostName modern.r10.example
+  User deploy
+  IdentityFile ~/.ssh/id_ed25519
+  KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
+  Ciphers chacha20-poly1305@openssh.com
+
+Host *
+  ServerAliveInterval 30
+  SendEnv LANG

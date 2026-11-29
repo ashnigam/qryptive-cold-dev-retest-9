@@ -1,0 +1,36 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "r10-rsa",
+      "use": "sig",
+      "alg": "RS256",
+      "n": "rNhf0ezT12WtFn3f5zPCc6KKyqzzj5ViZ1AtBuA2TSi_jE5BRriykD5V3b9H_YhO_07g4jyDO6JMaLLvcoXh5vpN7uPKiksmnOt6SVi0Qb7Eh0GtszxiWvMRY1aosIL4T3yP4gymMhpOKCLRZg1cVQQFzSn8JGeQ4z_1vQmt-zhthbmwurgm6U2PzRQMzLnktlrCAv5IrvjPSgMQ9B6HYl2ygiCGVrGC5oHYEDcyL0GDb_DChK7-YjiRVb2Gj_TzHHiV3X4SpNQwx4OT8J9p8Kot0NnX1A0aIzOIOhKBAEbb5jdQYhF6ui6-XZmS_tWY6gK1ingiYkQqC-ScbpkzEw",
+      "e": "AQAB"
+    },
+    {
+      "kty": "EC",
+      "kid": "r10-ec",
+      "use": "sig",
+      "alg": "ES256",
+      "crv": "P-256",
+      "x": "nwx3V08y7CPRntLGBe-NtPbon73Z7-EZVDHTXU7LkH4",
+      "y": "rEQ-LbZRahv0TigBjCVy9gYtao3uxWBgbbMcv8Zto9g"
+    },
+    {
+      "kty": "OKP",
+      "kid": "r10-ed",
+      "use": "sig",
+      "alg": "EdDSA",
+      "crv": "Ed25519",
+      "x": "iN2HuQKEmL836Bj9RrxBOm89BHO3001thGo0WYXpaQQ"
+    },
+    {
+      "kty": "oct",
+      "kid": "r10-hs",
+      "use": "sig",
+      "alg": "HS256",
+      "k": "bm90LWEtcmVhbC1zaGFyZWQtc2VjcmV0LXIxMC0wMDA"
+    }
+  ]
+}

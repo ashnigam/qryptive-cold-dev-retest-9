@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Retest 10 fixture CloudFormation stack
+Parameters:
+  PartitionKey:
+    Type: String
+    Default: account_id
+Resources:
+  StatementKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Statement signing
+      KeyUsage: SIGN_VERIFY
+      KeySpec: RSA_3072
+  ReceiptKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Receipt signing
+      KeyUsage: SIGN_VERIFY
+      KeySpec: ECC_NIST_P384
+  PqKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Post-quantum signing
+      KeyUsage: SIGN_VERIFY
+      KeySpec: ML_DSA_87
+  DataKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Data encryption
+      KeySpec: SYMMETRIC_DEFAULT
+  OldListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: arn:aws:elasticloadbalancing:eu-west-1:111122223333:loadbalancer/app/r10/7
+      Port: 443
+      Protocol: HTTPS
+      SslPolicy: ELBSecurityPolicy-TLS-1-0-2015-04
+  PqListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: arn:aws:elasticloadbalancing:eu-west-1:111122223333:loadbalancer/app/r10/8
+      Port: 443
+      Protocol: HTTPS
+      SslPolicy: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09
+  Edge:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        ViewerCertificate:
+          AcmCertificateArn: arn:aws:acm:us-east-1:111122223333:certificate/r10-cfn
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.1_2016
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      KeySchema:
+        - AttributeName: !Ref PartitionKey
+          KeyType: HASH

@@ -1,0 +1,12 @@
+Port 22
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKeyAlgorithms ssh-rsa,ssh-dss,ssh-ed25519
+PubkeyAcceptedAlgorithms ssh-rsa,ecdsa-sha2-nistp256,ssh-ed25519
+KexAlgorithms diffie-hellman-group1-sha1,diffie-hellman-group14-sha256,curve25519-sha256,mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
+Ciphers 3des-cbc,aes128-cbc,aes256-gcm@openssh.com,chacha20-poly1305@openssh.com
+MACs hmac-md5,hmac-sha1,hmac-sha2-256-etm@openssh.com
+PermitRootLogin no
+PasswordAuthentication no
+AuthorizedKeysFile .ssh/authorized_keys
+Banner /etc/issue.net

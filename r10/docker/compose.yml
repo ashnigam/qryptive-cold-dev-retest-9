@@ -1,0 +1,29 @@
+services:
+  ledger:
+    image: registry.r10.example/ledger:1.4.2
+    environment:
+      TLS_MIN_VERSION: "TLSv1.0"
+      SSL_CIPHERS: "RC4-SHA:DES-CBC3-SHA"
+      JWT_ALGORITHM: RS256
+      CACHE_KEY_PREFIX: ledger
+      SECRET_KEY_BASE_FILE: /run/secrets/secret_key_base
+    volumes:
+      - ./keys:/app/keys:ro
+      - ~/.ssh/id_rsa:/root/.ssh/id_rsa:ro
+    secrets:
+      - secret_key_base
+  proxy:
+    image: nginx:1.27
+    environment:
+      TLS_MIN_VERSION: "TLSv1.3"
+      NGINX_ENTRYPOINT_QUIET_LOGS: "1"
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    command: ["postgres", "-c", "ssl=on", "-c", "ssl_min_protocol_version=TLSv1", "-c", "password_encryption=md5"]
+secrets:
+  secret_key_base:
+    file: ./secret_key_base.txt
+  db_password:
+    file: ./db_password.txt

@@ -1,0 +1,12 @@
+{
+  "name": "ledger-docs",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.0.0",
+    "keyv": "^5.2.3",
+    "object-hash": "^3.0.0",
+    "token-types": "^6.0.0",
+    "hash-sum": "^2.0.0"
+  }
+}

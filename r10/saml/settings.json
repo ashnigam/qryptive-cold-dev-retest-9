@@ -1,0 +1,17 @@
+{
+  "strict": true,
+  "sp": {
+    "entityId": "https://sp.r10.example/metadata",
+    "assertionConsumerService": { "url": "https://sp.r10.example/acs" }
+  },
+  "idp": {
+    "entityId": "https://idp.r10.example/metadata",
+    "singleSignOnService": { "url": "https://idp.r10.example/sso" }
+  },
+  "security": {
+    "authnRequestsSigned": true,
+    "wantAssertionsSigned": true,
+    "signatureAlgorithm": "http://www.w3.org/2000/09/xmldsig#rsa-sha1",
+    "digestAlgorithm": "http://www.w3.org/2000/09/xmldsig#sha1"
+  }
+}

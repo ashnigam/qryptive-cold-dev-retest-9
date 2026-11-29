@@ -1,0 +1,40 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Release.Name }}-rsa
+spec:
+  secretName: ledger-tls
+  dnsNames: [ledger.r10.example]
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  issuerRef:
+    name: r10-issuer
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Release.Name }}-ecdsa
+spec:
+  secretName: ledger-tls-ec
+  dnsNames: [ledger-ec.r10.example]
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+  issuerRef:
+    name: r10-issuer
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ .Release.Name }}-ed
+spec:
+  secretName: ledger-tls-ed
+  dnsNames: [ledger-ed.r10.example]
+  privateKey:
+    algorithm: Ed25519
+  issuerRef:
+    name: r10-issuer
+    kind: ClusterIssuer

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="https://idp.r10.example/metadata">
+  <ds:Signature>
+    <ds:SignedInfo>
+      <ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/>
+      <ds:SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/>
+      <ds:Reference URI="">
+        <ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
+        <ds:DigestValue>r10r10r10r10r10r10r10r10r10=</ds:DigestValue>
+      </ds:Reference>
+    </ds:SignedInfo>
+    <ds:SignatureValue>cjEwLXRocm93YXdheS1zaWduYXR1cmUtdmFsdWU=</ds:SignatureValue>
+  </ds:Signature>
+  <md:IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" WantAuthnRequestsSigned="true">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo>
+        <ds:X509Data>
+          <ds:X509Certificate>MIIC+jCCAeKgAwIBAgIUfNjfYrB/s+pAybzBJqK4dPWgWwIwDQYJKoZIhvcNAQELBQAwHTEbMBkGA1UEAwwSbGVkZ2VyLnIxMC5leGFtcGxlMB4XDTI2MTEyOTAyMzUzMVoXDTI3MTEyOTAyMzUzMVowHTEbMBkGA1UEAwwSbGVkZ2VyLnIxMC5leGFtcGxlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArNhf0ezT12WtFn3f5zPCc6KKyqzzj5ViZ1AtBuA2TSi/jE5BRriykD5V3b9H/YhO/07g4jyDO6JMaLLvcoXh5vpN7uPKiksmnOt6SVi0Qb7Eh0GtszxiWvMRY1aosIL4T3yP4gymMhpOKCLRZg1cVQQFzSn8JGeQ4z/1vQmt+zhthbmwurgm6U2PzRQMzLnktlrCAv5IrvjPSgMQ9B6HYl2ygiCGVrGC5oHYEDcyL0GDb/DChK7+YjiRVb2Gj/TzHHiV3X4SpNQwx4OT8J9p8Kot0NnX1A0aIzOIOhKBAEbb5jdQYhF6ui6+XZmS/tWY6gK1ingiYkQqC+ScbpkzEwIDAQABozIwMDAdBgNVHQ4EFgQUp7tewpHgOBaWXKrp+OlX1B8jAXkwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAgwUUvuPvUTH/EfI4gNrIG53r44D+42JpqAZs5J712ZY8F7cMB17UctDll5bB2lRg67sD7dd3MGS3/rFi2+VqTTYoxDaFtUihsY2u22tbGs4BxRectwcqdiiISFCJ8OopSWF4d546jR8+ZBd89T1DgiWdoQiNLc+HbmHTIUDGZ9pw5fTzQ73yaZTnbsqT0GKhNAA4x9XBBGJtp0Qj2A2VSx//XU7++5j7I4/ZIN/CUJeT6sD+Hw+K8f8s3sXqFiaAUmwfWloXK5rLfPpsMX1PEWwwxdiyIjRCWMS3P9zMJAEDIDjrnGQUkBbDMhuHBwRbmsJFIvja8BV9DOvoD4nXsA==</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:KeyDescriptor use="encryption">
+      <md:EncryptionMethod Algorithm="http://www.w3.org/2001/04/xmlenc#rsa-1_5"/>
+    </md:KeyDescriptor>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.r10.example/sso"/>
+  </md:IDPSSODescriptor>
+</md:EntityDescriptor>

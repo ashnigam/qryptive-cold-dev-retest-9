@@ -1,0 +1,19 @@
+apiVersion: consul.hashicorp.com/v1alpha1
+kind: Mesh
+metadata:
+  name: mesh
+spec:
+  tls:
+    incoming:
+      tlsMinVersion: TLSv1_0
+      cipherSuites: [TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA]
+    outgoing:
+      tlsMinVersion: TLSv1_3
+---
+apiVersion: consul.hashicorp.com/v1alpha1
+kind: ServiceDefaults
+metadata:
+  name: ledger
+spec:
+  protocol: http
+  mutualTLSMode: permissive

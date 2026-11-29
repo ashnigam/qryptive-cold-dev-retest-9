@@ -1,0 +1,8 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 7.2"
+gem "jwt", "~> 2.9"
+gem "openssl", "~> 3.2"
+gem "rbnacl", "~> 7.1"
+gem "ruby-saml", "~> 1.17"
+gem "puma"

@@ -1,0 +1,19 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    protocol: TLS
+    enabled-protocols: TLSv1,TLSv1.1,TLSv1.2
+    key-store: classpath:ledger-keystore.p12
+    key-store-type: PKCS12
+    key-alias: ledger
+ledger:
+  signature:
+    algorithm: SHA1withRSA
+  display:
+    title: Ledger key figures
+spring:
+  application:
+    name: ledger
+  cache:
+    cache-names: tokens,certs

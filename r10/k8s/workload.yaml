@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ledger
+  labels:
+    app.kubernetes.io/name: ledger
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ledger
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ledger
+    spec:
+      containers:
+        - name: ledger
+          image: registry.r10.example/ledger:1.4.2
+          env:
+            - name: API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ledger-api
+                  key: token
+            - name: TLS_KEY_PATH
+              value: /etc/tls/tls.key
+          volumeMounts:
+            - name: tls
+              mountPath: /etc/tls
+      volumes:
+        - name: tls
+          secret:
+            secretName: ledger-tls
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ledger-tls
+type: kubernetes.io/tls
+data:
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJaakNDQVF5Z0F3SUJBZ0lVRDlBTVBJbm84eUNwTjZmNzRwdVRrVG9wWEY0d0NnWUlLb1pJemowRUF3SXcKR1RFWE1CVUdBMVVFQXd3T1pXTXVjakV3TG1WNFlXMXdiR1V3SGhjTk1qWXhNVEk1TURJek5UTXhXaGNOTWpjeApNVEk1TURJek5UTXhXakFaTVJjd0ZRWURWUVFEREE1bFl5NXlNVEF1WlhoaGJYQnNaVEJaTUJNR0J5cUdTTTQ5CkFnRUdDQ3FHU000OUF3RUhBMElBQko4TWQxZFBNdXdqMFo3U3hnWHZqYlQyNkorOTJlL2hHVlF4MDExT3k1QisKckVRK0xiWlJhaHYwVGlnQmpDVnk5Z1l0YW8zdXhXQmdiYk1jdjhadG85aWpNakF3TUIwR0ExVWREZ1FXQkJUagpzYWtkWndPREtDdm03bHJMZkFscGRjWnEzekFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQW9HQ0NxR1NNNDlCQU1DCkEwZ0FNRVVDSVFDTEkyNisrYW9ReUd2Qm51T3dtRXdYL3RVSnVXWnBFRFB1K2VkRFRxd0g4UUlnWnZkK0IzazAKcEtmQmRSbWdVREY0VFR0enovSEQvdk55N3p1WjMyMnNGejQ9Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+  tls.key: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCk1IY0NBUUVFSVBYVFMzdVhmQ3FOSXZVQTZiMC9hc3hJTTJyTEluRE10QXl3cGEyU0FCcktvQW9HQ0NxR1NNNDkKQXdFSG9VUURRZ0FFbnd4M1YwOHk3Q1BSbnRMR0JlK050UGJvbjczWjcrRVpWREhUWFU3TGtINnNSRDR0dGxGcQpHL1JPS0FHTUpYTDJCaTFxamU3RllHQnRzeHkveG0yajJBPT0KLS0tLS1FTkQgRUMgUFJJVkFURSBLRVktLS0tLQo=
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: ledger-api
+type: Opaque
+data:
+  token: cGxhY2Vob2xkZXItbm90LWEtcmVhbC10b2tlbg==
+  motd: V2VsY29tZSB0byB0aGUgbGVkZ2VyLiBMb3JlbSBpcHN1bSBkb2xvciBzaXQgYW1ldCwgY29uc2VjdGV0dXIgYWRpcGlzY2luZyBlbGl0Lg==
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ledger
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-ciphers: "ECDHE-RSA-AES128-SHA:DES-CBC3-SHA:RC4-SHA"
+    nginx.ingress.kubernetes.io/ssl-prefer-server-ciphers: "true"
+spec:
+  tls:
+    - hosts: [ledger.r10.example]
+      secretName: ledger-tls
+  rules:
+    - host: ledger.r10.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ledger
+                port:
+                  number: 8443
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ingress-nginx-controller
+  namespace: ingress-nginx
+data:
+  ssl-protocols: "TLSv1 TLSv1.1 TLSv1.2"
+  ssl-ciphers: "ECDHE-RSA-AES256-GCM-SHA384:AES128-SHA"
+  ssl-ecdh-curve: "X25519MLKEM768:X25519:secp384r1"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ledger-labels
+data:
+  primary_key: account_id
+  secret_santa: "enabled"
+  token_bucket_rate: "10"

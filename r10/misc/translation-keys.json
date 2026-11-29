@@ -1,0 +1,7 @@
+{
+  "keys": [
+    { "id": "login.title", "en": "Sign in", "de": "Anmelden" },
+    { "id": "settings.keys", "en": "API keys", "de": "API-Schluessel" },
+    { "id": "settings.cert", "en": "Certificates", "de": "Zertifikate" }
+  ]
+}

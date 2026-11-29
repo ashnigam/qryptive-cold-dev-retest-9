@@ -1,0 +1,29 @@
+Rotation notes (retest 10 fixture)
+
+1. Run: ssh-keygen -t rsa -b 4096 -f ~/.ssh/ledger_deploy
+2. Run: openssl genrsa -out ledger.key 2048
+3. The key lives at /etc/ledger/keys/ledger.key and the cert at /etc/ledger/certs/ledger.crt.
+
+The throwaway certificate we pinned last quarter:
+
+-----BEGIN CERTIFICATE-----
+MIIBKzCB3qADAgECAhQ4rt2oMmQz03QMewyD9jUXKrmgBTAFBgMrZXAwHDEaMBgG
+A1UEAwwRZWQtY2EucjEwLmV4YW1wbGUwHhcNMjYxMTI5MDIzNTMxWhcNMjcxMTI5
+MDIzNTMxWjAcMRowGAYDVQQDDBFlZC1jYS5yMTAuZXhhbXBsZTAqMAUGAytlcAMh
+AIjdh7kChJi/N+gY/Ua8QTpvPQRzt9NNbYRqNFmF6WkEozIwMDAdBgNVHQ4EFgQU
+Pb59qUE2fEsjlS/FE/hIv4eOslowDwYDVR0TAQH/BAUwAwEB/zAFBgMrZXADQQA+
+73WkwLM6EJL7vcA2uV+qxkiaPnO+2ImTVtN1X/r7uXnNFXksAfa2K+YoV9AoMfqn
+gkG+t4Ed4B6DTOacg+MA
+-----END CERTIFICATE-----
+
+And the public half of the old key (not secret):
+
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArNhf0ezT12WtFn3f5zPC
+c6KKyqzzj5ViZ1AtBuA2TSi/jE5BRriykD5V3b9H/YhO/07g4jyDO6JMaLLvcoXh
+5vpN7uPKiksmnOt6SVi0Qb7Eh0GtszxiWvMRY1aosIL4T3yP4gymMhpOKCLRZg1c
+VQQFzSn8JGeQ4z/1vQmt+zhthbmwurgm6U2PzRQMzLnktlrCAv5IrvjPSgMQ9B6H
+Yl2ygiCGVrGC5oHYEDcyL0GDb/DChK7+YjiRVb2Gj/TzHHiV3X4SpNQwx4OT8J9p
+8Kot0NnX1A0aIzOIOhKBAEbb5jdQYhF6ui6+XZmS/tWY6gK1ingiYkQqC+Scbpkz
+EwIDAQAB
+-----END PUBLIC KEY-----

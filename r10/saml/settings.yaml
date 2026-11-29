@@ -1,0 +1,8 @@
+saml:
+  sp:
+    entity_id: https://sp.r10.example/metadata
+  security:
+    authn_requests_signed: true
+    signature_algorithm: http://www.w3.org/2001/04/xmldsig-more#rsa-sha256
+    digest_algorithm: http://www.w3.org/2001/04/xmlenc#sha256
+    key_encryption_algorithm: http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p

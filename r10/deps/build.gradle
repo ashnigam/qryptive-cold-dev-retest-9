@@ -1,0 +1,7 @@
+plugins { id 'java' }
+dependencies {
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.78.1'
+    implementation 'com.nimbusds:nimbus-jose-jwt:9.41'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.0'
+}

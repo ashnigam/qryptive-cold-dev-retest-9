@@ -1,0 +1,15 @@
+replicaCount: 2
+image:
+  repository: registry.r10.example/ledger
+  tag: "1.4.2"
+tls:
+  minVersion: "TLSv1.0"
+  ciphers: "ECDHE-RSA-AES128-SHA:DES-CBC3-SHA"
+  secretName: ledger-tls
+ingress:
+  enabled: true
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-protocols: "TLSv1.1 TLSv1.2"
+cache:
+  keyPrefix: ledger
+  tokenTtl: 900

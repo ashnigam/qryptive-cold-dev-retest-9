@@ -1,0 +1,18 @@
+#cloud-config
+ssh_genkeytypes: [rsa, ecdsa, ed25519]
+ssh_authorized_keys:
+  - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtEdM52MJ3TXkYWE9mHAMYouA/W+xkHpk21kiQX0Cox r10-throwaway
+users:
+  - name: deploy
+    ssh_authorized_keys:
+      - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDGvK459nIXoc91dP3m0ltDkAXRJ0xy3zz5wVpQpzPLs1v+XsNOHWcA9VzutNfu9bHVAxPjNDPSPSanZjRkTe0bAD8fjdkm39bDoJZUupFVzcs6Vk/YMrhDF2/pGP19qvKzTQBlSuCbn0aNGNo98/SAgyKpBGOhWnz4+TGOiShrDSgvekFTASBF3SKc0r99gCQH5XY353fFl0QP90j7JjC16q//oQDjqLGnhtwNJmzBjSk2fDYcnEWGEmnvfGvZybBfEbih0ByLgi4Iipcg2M4nZKI5pSN9l/cqk7qRSDeOrvQ6H+FOkOzua3vgmZAyS0y2QWExTYgbtmJ5XgDPs/iZgI8Bva1UNrH3+N5sOtkDJHL77jqK/+0ROw/seIS2NHboWR5fZF6xWp3fUqbvvZCI8pf+/IgUZKrA4RgMzA/WsD8ji2KIrHtuZqWyw2CV5HE58mqlQ47RZWzrQID51fmXcK9XdxONxIb1zSbKHjyD+65vlIf+zz4dd+rih/aXU/E= r10-throwaway
+write_files:
+  - path: /etc/ledger/labels.conf
+    content: |
+      primary_key=account_id
+      token_bucket_rate=10
+runcmd:
+  - openssl req -x509 -newkey rsa:2048 -nodes -keyout /etc/ledger/tls.key -out /etc/ledger/tls.crt -days 365 -subj "/CN=ledger"
+  - ssh-keygen -t ecdsa -b 256 -N "" -f /etc/ssh/ssh_host_ecdsa_key
+  - openssl genpkey -algorithm X25519 -out /etc/ledger/x25519.key
+  - echo "copy your key to ~/.ssh/authorized_keys"

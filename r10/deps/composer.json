@@ -1,0 +1,9 @@
+{
+  "name": "example/ledger",
+  "require": {
+    "php": ">=8.2",
+    "phpseclib/phpseclib": "^3.0",
+    "firebase/php-jwt": "^6.10",
+    "monolog/monolog": "^3.7"
+  }
+}

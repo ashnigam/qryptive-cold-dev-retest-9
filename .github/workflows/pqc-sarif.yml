@@ -1,8 +1,11 @@
-name: PQC SARIF evaluation
+name: PQC SARIF upload
 on:
+  push:
+    branches: ['main']
   workflow_dispatch:
+
 jobs:
-  scan:
+  pqc-sarif:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -22,6 +25,8 @@ jobs:
           scan_scope: auto
           report_format: sarif
 
+      # The two outputs below are empty only when the scan could not read the checked-out commit (the job then
+      # prints a warning saying so); an empty output skips this step and the upload, it never uploads a guess.
       - name: Check out the analysed commit for code scanning
         id: analysed
         if: always() && hashFiles('pqc-results.sarif') != '' && steps.pqc.outputs.analysed_sha != '' && steps.pqc.outputs.analysed_ref != ''
@@ -50,8 +55,9 @@ jobs:
           sha: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && steps.pqc.outputs.analysed_sha || '' }}
           ref: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && steps.pqc.outputs.analysed_ref || '' }}
 
+      # Tester addition (not in the README): keep the SARIF file as evidence.
       - name: Keep SARIF evidence
-        if: always()
+        if: always() && hashFiles('pqc-results.sarif') != ''
         uses: actions/upload-artifact@v7
         with:
           name: qryptive-sarif
