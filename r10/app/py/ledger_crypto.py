@@ -158,3 +158,7 @@ def export_key(key) -> bytes:
 
 def random_bytes() -> bytes:
     return os.urandom(32)
+
+
+def export_digest(body: bytes) -> str:
+    return hashlib.sha1(body).hexdigest()
