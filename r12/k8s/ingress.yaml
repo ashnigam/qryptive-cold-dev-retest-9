@@ -1,0 +1,10 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-protocols: "TLSv1 TLSv1.1 TLSv1.2"
+    nginx.ingress.kubernetes.io/ssl-ciphers: "DES-CBC3-SHA:AES128-SHA"
+spec:
+  tls: [{ hosts: [legacy.r12.test], secretName: legacy-tls }]
+  rules: [{ host: legacy.r12.test }]

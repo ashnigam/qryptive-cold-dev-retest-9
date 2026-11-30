@@ -1,0 +1,6 @@
+ingress:
+  sslProtocols: "TLSv1 TLSv1.1 TLSv1.2"
+  sslCiphers: "DES-CBC3-SHA"
+certificate:
+  keyAlgorithm: RSA
+  keySize: 1024

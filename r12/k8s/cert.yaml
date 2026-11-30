@@ -1,0 +1,8 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata: { name: api }
+spec:
+  secretName: api-tls
+  dnsNames: [api.r12.test]
+  privateKey: { algorithm: RSA, size: 2048 }
+  issuerRef: { name: letsencrypt, kind: ClusterIssuer }
