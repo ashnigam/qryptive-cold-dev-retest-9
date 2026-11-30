@@ -1,0 +1,58 @@
+name: R11 PQC SARIF
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+jobs:
+  pqc-sarif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+      actions: read          # private repositories only
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: PQC Vulnerability Scanner
+        id: pqc
+        uses: qryptive/pqc-scanner-action@v1
+        with:
+          fail_on_vulnerable: "false"
+          scan_scope: auto
+          report_format: sarif
+
+      # The two outputs below are empty only when the scan could not read the checked-out commit (the job then
+      # prints a warning saying so); an empty output skips this step and the upload, it never uploads a guess.
+      - name: Check out the analysed commit for code scanning
+        id: analysed
+        if: always() && hashFiles('pqc-results.sarif') != '' && steps.pqc.outputs.analysed_sha != '' && steps.pqc.outputs.analysed_ref != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          ANALYSED_SHA: ${{ steps.pqc.outputs.analysed_sha }}
+          DEST: ${{ runner.temp }}/qryptive-analysed-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          if [ -e "$DEST" ] || [ -L "$DEST" ]; then echo "destination already exists" >&2; exit 1; fi
+          objects="$(git -C "$GITHUB_WORKSPACE" rev-parse --path-format=absolute --git-common-dir)/objects"
+          git init -q "$DEST"
+          echo "$objects" > "$DEST/.git/objects/info/alternates"
+          git -C "$DEST" update-ref --no-deref HEAD "$ANALYSED_SHA"
+          test "$(git -C "$DEST" rev-parse HEAD)" = "$ANALYSED_SHA"
+          echo "path=$DEST" >> "$GITHUB_OUTPUT"
+
+      - name: Upload findings to code scanning
+        if: always() && steps.analysed.outcome == 'success'
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: pqc-results.sarif
+          category: qryptive-pqc-r11
+          checkout_path: ${{ steps.analysed.outputs.path }}
+          sha: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && steps.pqc.outputs.analysed_sha || '' }}
+          ref: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && steps.pqc.outputs.analysed_ref || '' }}
