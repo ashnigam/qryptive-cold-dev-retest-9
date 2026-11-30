@@ -1,0 +1,7 @@
+flask==3.0.3
+cryptography==43.0.1
+PyJWT==2.9.0
+requests==2.32.3
+pycryptodome==3.20.0
+liboqs-python==0.10.0
+gunicorn==22.0.0

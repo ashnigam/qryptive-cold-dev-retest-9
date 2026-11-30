@@ -1,0 +1,11 @@
+replicaCount: 3
+image:
+  repository: ghcr.io/acme/orders
+  tag: "2.4.1"
+host: orders.acme.example
+tls:
+  secretName: orders-tls
+cert:
+  issuer: letsencrypt-prod
+  algorithm: ECDSA
+  size: 256

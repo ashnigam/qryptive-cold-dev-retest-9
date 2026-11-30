@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: orders } }
+  template:
+    metadata: { labels: { app: orders } }
+    spec:
+      containers:
+        - name: orders
+          image: ghcr.io/acme/orders:2.4.1
+          ports: [{ containerPort: 8080 }]
+          env:
+            - name: TLS_CERT_PATH
+              value: /etc/tls/tls.crt
+            - name: TLS_KEY_PATH
+              value: /etc/tls/tls.key
+          volumeMounts: [{ name: tls, mountPath: /etc/tls, readOnly: true }]
+      volumes:
+        - name: tls
+          secret: { secretName: orders-tls }

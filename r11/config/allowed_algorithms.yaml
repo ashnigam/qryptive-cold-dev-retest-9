@@ -1,0 +1,14 @@
+# Crypto policy for Acme services (reviewed 2026-Q3)
+allowed:
+  - ML-DSA-65
+  - ML-KEM-768
+  - AES-256-GCM
+  - SHA-256
+  - SHA-384
+denied:
+  - md5
+  - sha1
+  - rc4
+  - des
+  - 3des
+  - rsa-1024

@@ -1,0 +1,12 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "use": "sig",
+      "alg": "RS256",
+      "kid": "acme-dev-1",
+      "n": "u8apzsEIgE_F2vTMJnot-NNO7jf4WM6FJxoJ-8AIMbNCMQaH5XGGzUfsIaFXOMZSlKoqU87uxX6HqRxZrvo44DVwCLrj1JhcdrQ_gU-eO8dChVa06MepDe_2iMxxQED38mb5HCD5uAQsh4SthTYMt9DsczzYdcktlleZUbmWnBSV9MDVoHIMUhgKLdvfNmL_HNN-3LiiAODK3dqZdh69hzxe5ZZtzjsaGjBg63vEQ7engUku6Txa_UHlT5mBrdEzqMO16CGGl4MXCM43N0qjIrwfPUdQZV_c_uIFWS0msxa2_G_0A-EFjyt05Cykd76r6k5TWvsbklcBOPpe85F02w",
+      "e": "AQAB"
+    }
+  ]
+}

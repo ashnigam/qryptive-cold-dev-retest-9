@@ -1,0 +1,9 @@
+[package]
+name = "orders-ingest"
+version = "0.3.0"
+edition = "2021"
+
+[dependencies]
+rsa = "0.9"
+sha2 = "0.10"
+rustls = "0.23"

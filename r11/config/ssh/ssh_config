@@ -1,0 +1,4 @@
+Host *
+    ServerAliveInterval 30
+    IdentityFile ~/.ssh/id_ed25519
+    HostKeyAlgorithms ssh-ed25519,rsa-sha2-512
