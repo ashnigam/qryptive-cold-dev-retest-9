@@ -8,6 +8,7 @@ name: R12 dotenv probe
 # anyone signed in to GitHub.
 
 on:
+  push:
     branches: ['main']
   pull_request:
     branches: ['main']
