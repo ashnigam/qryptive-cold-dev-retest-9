@@ -17,3 +17,7 @@ func serviceKey() (*rsa.PrivateKey, error) {
 func keyOfSize(bits int) (*rsa.PrivateKey, error) {
 	return rsa.GenerateKey(rand.Reader, bits)
 }
+
+func partnerKey() (*rsa.PrivateKey, error) {
+	return rsa.GenerateKey(rand.Reader, 2048)
+}

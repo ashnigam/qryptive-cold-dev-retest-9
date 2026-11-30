@@ -19,7 +19,7 @@ def content_digest(blob: bytes) -> str:
 
 def etag_for(blob: bytes) -> str:
     # cache validator only, not a security boundary
-    return hashlib.md5(blob).hexdigest()
+    return hashlib.sha256(blob).hexdigest()
 
 
 def legacy_partner_signature(payload: bytes) -> str:
